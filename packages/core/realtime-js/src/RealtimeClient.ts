@@ -790,6 +790,8 @@ export default class RealtimeClient {
     this.log('transport', 'close', event)
     this._triggerChanError()
     this._clearTimer('heartbeat')
+    this.pendingHeartbeatRef = null
+    this._heartbeatSentAt = null
 
     // Only schedule reconnection if it wasn't a manual disconnect
     if (!this._wasManualDisconnect) {
