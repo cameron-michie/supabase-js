@@ -2,6 +2,7 @@ import WebSocketFactory, { WebSocketLike } from './lib/websocket-factory'
 
 import {
   CHANNEL_EVENTS,
+  CHANNEL_STATES,
   CONNECTION_STATE,
   DEFAULT_VERSION,
   DEFAULT_TIMEOUT,
@@ -717,7 +718,7 @@ export default class RealtimeClient {
           })
           this.sendBuffer = []
           this.channels.forEach((channel) => {
-            if (channel._isJoining()) {
+            if (channel._isJoining() || channel.state === CHANNEL_STATES.errored) {
               channel.joinPush.sent = false
               channel.joinPush.send()
             }
