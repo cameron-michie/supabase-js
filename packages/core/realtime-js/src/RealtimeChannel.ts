@@ -224,8 +224,13 @@ export default class RealtimeChannel {
     this._onClose(() => {
       this.rejoinTimer.reset()
       this.socket.log('channel', `close ${this.topic} ${this._joinRef()}`)
-      this.state = CHANNEL_STATES.closed
-      this.socket._remove(this)
+      if (this._isLeaving()) {
+        this.state = CHANNEL_STATES.closed
+        this.socket._remove(this)
+      } else {
+        this.state = CHANNEL_STATES.errored
+        this.rejoinTimer.scheduleTimeout()
+      }
     })
     this._onError((reason: string) => {
       if (this._isLeaving() || this._isClosed()) {
